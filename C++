@@ -1,0 +1,131 @@
+#include <iostream>
+using namespace std;
+
+// Base class
+class publication
+{
+protected:
+    string title;
+    float price;
+
+public:
+    void getpublication()
+    {
+        cout << "Enter the title: ";
+        cin >> title;
+
+        cout << "Enter the price: ";
+        cin >> price;
+
+        if (price < 0)
+        {
+            throw price;
+        }
+    }
+
+    void displaypublication()
+    {
+        cout << "Title = " << title << endl;
+        cout << "Price = " << price << endl;
+    }
+
+    void resetpublication()
+    {
+        title = "";
+        price = 0.0;
+    }
+};
+
+// Derived class Book
+class book : public publication
+{
+private:
+    int pagecount;
+
+public:
+    void getdata()
+    {
+        try
+        {
+            getpublication();
+
+            cout << "Enter the page count: ";
+            cin >> pagecount;
+
+            if (pagecount < 0)
+            {
+                throw pagecount;
+            }
+        }
+        catch (...)
+        {
+            cout << "\nInvalid input! Exception caught.\n";
+            resetpublication();
+            pagecount = 0;
+        }
+    }
+
+    void displaydata()
+    {
+        cout << "\n===== Book Details =====\n";
+        displaypublication();
+        cout << "Page Count = " << pagecount << endl;
+    }
+};
+
+// Derived class Tape
+class tape : public publication
+{
+private:
+    float playtime;
+
+public:
+    void getdata()
+    {
+        try
+        {
+            getpublication();
+
+            cout << "Enter playing time (minutes): ";
+            cin >> playtime;
+
+            if (playtime < 0)
+            {
+                throw playtime;
+            }
+        }
+        catch (...)
+        {
+            cout << "\nInvalid input! Exception caught.\n";
+            resetpublication();
+            playtime = 0;
+        }
+    }
+
+    void displaydata()
+    {
+        cout << "\n===== Tape Details =====\n";
+        displaypublication();
+        cout << "Playing Time = " << playtime << " minutes" << endl;
+    }
+};
+
+// Main function
+int main()
+{
+    book b;
+    tape t;
+
+    cout << "Enter Book Details\n";
+    b.getdata();
+
+    cout << "\nEnter Tape Details\n";
+    t.getdata();
+
+    cout << "\n========== Publication Information ==========\n";
+
+    b.displaydata();
+    t.displaydata();
+
+    return 0;
+}
